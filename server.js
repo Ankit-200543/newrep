@@ -10,17 +10,14 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(cors({
-    origin: [
-        'https://chimerical-bombolone-63392b.netlify.app/'
-    ],
-    credentials: true
+  origin: true,
+  credentials: true
 }));
 
 
 const PORT = process.env.PORT || 3000;
 const SECRET_KEY = process.env.SECRET_KEY || 'shhhhhh'; 
 
-// --- Routes ---
 
 app.get('/profile', (req, res) => {
     const token = req.cookies.token;
